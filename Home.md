@@ -55,4 +55,4 @@ wolfCOSE implements all six COSE message types from RFC 9052:
 
 ## License
 
-wolfCOSE is free software licensed under GPLv3. For commercial licensing and support, contact [wolfSSL](https://www.wolfssl.com/contact/). wolfSSL offers FIPS 140-3 validated crypto modules.
+wolfCOSE is free software licensed under GPLv3. For commercial licensing and support, contact [wolfSSL](https://www.wolfssl.com/contact/).
