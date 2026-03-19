@@ -737,6 +737,7 @@ Basic CBOR encoding/decoding functions in `wolfcose.h`:
 | -9013 | `WOLFCOSE_E_COSE_DECRYPT_FAIL` | Decryption/authentication failed |
 | -9014 | `WOLFCOSE_E_COSE_BAD_HDR` | Invalid COSE header |
 | -9015 | `WOLFCOSE_E_COSE_KEY_TYPE` | Wrong key type for operation |
+| -9016 | `WOLFCOSE_E_COSE_MAC_FAIL` | COSE MAC verification failed |
 | -9020 | `WOLFCOSE_E_CRYPTO` | wolfCrypt error |
 | -9021 | `WOLFCOSE_E_UNSUPPORTED` | Feature not supported |
 | -9022 | `WOLFCOSE_E_MAC_FAIL` | MAC verification failed |

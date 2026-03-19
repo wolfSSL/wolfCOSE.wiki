@@ -94,8 +94,6 @@ Used with COSE_Encrypt and COSE_Mac for multi-recipient messages:
 | P-256 | 1 | NIST P-256 (secp256r1) |
 | P-384 | 2 | NIST P-384 (secp384r1) |
 | P-521 | 3 | NIST P-521 (secp521r1) |
-| X25519 | 4 | Curve25519 for ECDH |
-| X448 | 5 | Curve448 for ECDH |
 | Ed25519 | 6 | Ed25519 for signatures |
 | Ed448 | 7 | Ed448 for signatures |
 

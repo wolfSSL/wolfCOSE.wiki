@@ -1,6 +1,6 @@
 # Testing
 
-wolfCOSE includes comprehensive testing infrastructure for unit tests, algorithm coverage, code coverage, and failure injection testing. Our `wolfcose.c` has 90 percent coverage and `wolfcbor.c` has 95 percent coverage at this point in time (3/19/26). We have a GH actions CI checker that validates this doesn't drop when adding new code to these files tests must uphold the percentage to ensure code coverage stays intact. 
+wolfCOSE includes comprehensive testing infrastructure for unit tests, algorithm coverage, code coverage, and failure injection testing. Code coverage is enforced by CI: `wolfcose.c` requires 97% minimum and `wolfcose_cbor.c` requires 100%. These thresholds are validated on every push and PR to ensure coverage doesn't regress. 
 
 ## Running Tests
 
@@ -66,8 +66,8 @@ This compiles with gcov instrumentation and runs tests, producing coverage repor
 
 | Component | Target |
 |-----------|--------|
-| `wolfcose.c` | 90% minimum |
-| `wolfcose_cbor.c` | 95% minimum |
+| `wolfcose.c` | 97% minimum |
+| `wolfcose_cbor.c` | 100% minimum |
 
 ### Coverage with Failure Injection
 
@@ -95,7 +95,7 @@ The `WOLFCOSE_FORCE_FAILURE` build flag enables controlled injection of failures
 The force failure system compiles out completely in production builds. When `WOLFCOSE_FORCE_FAILURE` is not defined:
 
 - All failure injection code is excluded
-- `wolfCose_ShouldFail()` always returns 0
+- `wolfForceFailure_Check()` always returns 0
 - No runtime overhead
 
 ---
