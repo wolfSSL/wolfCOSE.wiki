@@ -19,7 +19,7 @@ It uses [wolfSSL](https://www.wolfssl.com/) as the cryptographic backend and is 
 | Tiny footprint | Core library is ~15KB .text, zero .data/.bss |
 | 26 algorithms | Signing, encryption, and MAC across classical and post-quantum |
 | CNSA 2.0 ready | ML-DSA-44/65/87 for quantum-resistant signatures |
-| MISRA-C:2023 | Single-exit pattern, no recursion, deviation-logged |
+| MISRA-C:2023 | compliance striving, Single-exit pattern, no recursion, deviation-logged |
 
 ## Documentation
 
