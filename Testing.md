@@ -1,6 +1,6 @@
 # Testing
 
-wolfCOSE includes comprehensive testing infrastructure for unit tests, algorithm coverage, code coverage, and failure injection testing.
+wolfCOSE includes comprehensive testing infrastructure for unit tests, algorithm coverage, code coverage, and failure injection testing. Our `wolfcose.c` has 90 percent coverage and `wolfcbor.c` has 95 percent coverage at this point in time (3/19/26)
 
 ## Running Tests
 
