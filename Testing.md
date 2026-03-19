@@ -83,63 +83,12 @@ This enables additional coverage by testing error paths that normally require wo
 
 wolfCOSE includes a failure injection system for testing error paths that are difficult to reach through normal testing.
 
-### What is Force Failure?
-
 The `WOLFCOSE_FORCE_FAILURE` build flag enables controlled injection of failures at specific points in the code. This allows testing of:
 
 - Crypto operation failures (signature, encryption, decryption, MAC)
 - Key operation failures
 - Memory/buffer errors
 - Internal state errors
-
-### How It Works
-
-The system is defined in `tests/force_failure.h` and `tests/force_failure.c`:
-
-```c
-/* In tests/force_failure.h */
-
-/* Failure injection points */
-typedef enum {
-    WOLFCOSE_FAIL_NONE = 0,
-    WOLFCOSE_FAIL_SIGN,
-    WOLFCOSE_FAIL_VERIFY,
-    WOLFCOSE_FAIL_ENCRYPT,
-    WOLFCOSE_FAIL_DECRYPT,
-    WOLFCOSE_FAIL_MAC_CREATE,
-    WOLFCOSE_FAIL_MAC_VERIFY,
-    /* ... more injection points */
-} WOLFCOSE_FAIL_POINT;
-
-/* Set the next failure point */
-void wolfCose_SetFailPoint(WOLFCOSE_FAIL_POINT point);
-
-/* Check if we should fail at this point */
-int wolfCose_ShouldFail(WOLFCOSE_FAIL_POINT point);
-```
-
-### Using Force Failure in Tests
-
-```c
-#include "force_failure.h"
-
-void test_sign_failure(void)
-{
-    /* Setup key and buffers... */
-
-    /* Inject failure on next sign operation */
-    wolfCose_SetFailPoint(WOLFCOSE_FAIL_SIGN);
-
-    /* This should now return an error */
-    int ret = wc_CoseSign1_Sign(&key, alg, ...);
-
-    /* Verify we got the expected error */
-    assert(ret == WOLFCOSE_E_CRYPTO);
-
-    /* Clear the failure point */
-    wolfCose_SetFailPoint(WOLFCOSE_FAIL_NONE);
-}
-```
 
 ### Production Builds
 
