@@ -1,12 +1,12 @@
 # MISRA C Compliance
 
-wolfCOSE strives for MISRA C compliance and is checked in CI on every pull request. The project is not yet fully MISRA C:2023 compliant -- full MISRA C:2023 verification requires commercial tooling (e.g., LDRA, Polyspace, Cppcheck Premium). The current free tooling provides approximately 80% coverage across syntax, essential type, and data-flow rules.
+wolfCOSE strives for MISRA C compliance and is checked in CI on every pull request. The project is not yet fully MISRA C:2023 compliant since there is no checker for 2023 that is publicly availible yet. Full MISRA C:2023 verification requires commercial tooling (like LDRA, Polyspace, Cppcheck Premium). The current free tooling provides around 80% coverage across syntax, essential type, and data-flow rules.
 
 ## Coverage
 
 ### MISRA C:2012
 
-Verified via cppcheck's MISRA addon (`--addon=misra`) with all wolfCOSE algorithm and feature macros defined. Covers ~65-75% of decidable MISRA C:2012 rules including:
+Verified via cppcheck's MISRA addon (`--addon=misra`) with all wolfCOSE algorithm and feature macros defined. Covers ~65-75% of decidable MISRA C:2023 rules including:
 
 - Syntax rules (comments, declarations, expressions)
 - Control flow rules (goto, switch, loops)
@@ -21,7 +21,7 @@ All wolfCOSE and wolfSSL feature macros are explicitly defined so cppcheck check
 
 MISRA C:2023 is essentially MISRA C:2012 plus Amendments 1-4. Since free tooling does not directly support MISRA C:2023, compliance is approximated using two approaches:
 
-**Strict Compiler Warnings** -- 17 MISRA-adjacent GCC flags beyond the project's standard `-Wall -Wextra -Wpedantic -Wshadow -Wconversion`:
+**Strict Compiler Warnings** 17 MISRA-adjacent GCC flags beyond the project's standard `-Wall -Wextra -Wpedantic -Wshadow -Wconversion`:
 
 | Flag | MISRA Rule | Purpose |
 |------|-----------|---------|
@@ -43,7 +43,7 @@ MISRA C:2023 is essentially MISRA C:2012 plus Amendments 1-4. Since free tooling
 | `-Wnull-dereference` | Safety | Null pointer dereference |
 | `-Wsign-conversion` | Rule 10.x | Signed/unsigned conversion |
 
-**clang-tidy Checks** -- covers standard library safety (Amendment 3), deep data-flow analysis, and CERT C rules that map to MISRA 2023 logic:
+**clang-tidy Checks** covers standard library safety (Amendment 3), deep data-flow analysis, and CERT C rules that map to MISRA 2023 logic:
 
 | Check Category | Coverage |
 |---------------|----------|
@@ -63,7 +63,7 @@ MISRA C:2023 is essentially MISRA C:2012 plus Amendments 1-4. Since free tooling
 | Data Flow | Low (~30%) | Medium (~50%) | 100% |
 | Std Lib Safety | Low (~20%) | Medium (~60%) | 100% |
 
-## Known Deviations
+## Known Deviations in wolfCOSE
 
 wolfCOSE has the following documented MISRA deviations:
 
@@ -71,8 +71,8 @@ wolfCOSE has the following documented MISRA deviations:
 |------|----------|---------------|
 | Rule 11.8 | `src/wolfcose.c` | Zero-copy CBOR decoder requires casting away `const` for `ctx.buf`. The decoder provably never modifies the input buffer. |
 
-Rule 15.1 (goto) is fully compliant -- all goto statements have been removed.
-Rule 17.2 (no recursion) is fully compliant -- the CBOR decoder uses iterative traversal with a bounded stack.
+Rule 15.1 (goto) is fully compliant now. All goto statements have been removed.
+Rule 17.2 (no recursion) is fully compliant, the CBOR decoder uses iterative traversal with a bounded stack.
 
 ## See Also
 
