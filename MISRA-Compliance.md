@@ -83,7 +83,7 @@ wolfCOSE has the following documented MISRA C:2012 deviations. Each is suppresse
 
 **Location:** `src/wolfcose.c` (ECC/ECDH wolfSSL API calls)
 
-**Justification:** wolfSSL's ECC APIs (`wc_ecc_set_rng`, `wc_ecc_shared_secret`, `wc_ecc_sign_hash`, `wc_ecc_verify_hash`) take non-const `ecc_key*` parameters even for operations that do not modify the key data. wolfCOSE stores keys in a `WOLFCOSE_KEY` union and passes them through to wolfSSL. cppcheck flags the implicit const-to-non-const conversion through the union member access chain. This is a wolfSSL API design limitation — wolfCOSE cannot add `const` to parameters that wolfSSL does not support.
+**Justification:** wolfSSL's ECC APIs (`wc_ecc_set_rng`, `wc_ecc_shared_secret`, `wc_ecc_sign_hash`, `wc_ecc_verify_hash`) take non-const `ecc_key*` parameters even for operations that do not modify the key data. wolfCOSE's public API correctly uses `const` qualifiers on key parameters (e.g., `const WOLFCOSE_KEY* key`) to communicate that keys are not modified. However, when passing the internal `ecc_key*` from a const `WOLFCOSE_KEY` to wolfSSL, cppcheck flags the implicit const-to-non-const conversion through the union member access chain. This is a wolfSSL API design limitation — wolfCOSE preserves const-correctness at its own API boundary but cannot enforce it through wolfSSL's non-const function signatures.
 
 ### Rule 19.2: Union Type Used
 
