@@ -73,8 +73,3 @@ wolfCOSE has the following documented MISRA deviations:
 
 Rule 15.1 (goto) is fully compliant now. All goto statements have been removed.
 Rule 17.2 (no recursion) is fully compliant, the CBOR decoder uses iterative traversal with a bounded stack.
-
-## See Also
-
-- [[Macros]]: Configuration macros including all MISRA-related defines
-- [[Testing]]: CI pipeline and test infrastructure
