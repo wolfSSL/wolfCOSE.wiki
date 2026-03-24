@@ -65,11 +65,47 @@ MISRA C:2023 is essentially MISRA C:2012 plus Amendments 1-4. Since free tooling
 
 ## Known Deviations in wolfCOSE
 
-wolfCOSE has the following documented MISRA deviations:
+wolfCOSE has the following documented MISRA C:2012 deviations. Each is suppressed in CI via `cppcheck --suppress` and justified below.
 
-| Rule | Location | Justification |
-|------|----------|---------------|
-| Rule 11.8 | `src/wolfcose.c` | Zero-copy CBOR decoder requires casting away `const` for `ctx.buf`. The decoder provably never modifies the input buffer. |
+### Rule 2.5: Unused Macro Definitions
 
-Rule 15.1 (goto) is fully compliant now. All goto statements have been removed.
-Rule 17.2 (no recursion) is fully compliant, the CBOR decoder uses iterative traversal with a bounded stack.
+**Location:** `include/wolfcose/wolfcose.h` (feature gate macros)
+
+**Justification:** wolfCOSE feature-gate macros (`WOLFCOSE_SIGN1`, `WOLFCOSE_SIGN1_SIGN`, etc.) are defined conditionally via `#if !defined(NO_X) && !defined(X)` guards. When the CI passes both parent and child `-D` flags on the command line (e.g., `-DWOLFCOSE_SIGN1 -DWOLFCOSE_SIGN1_SIGN`), the child macro is pre-defined and the header guard skips the `#define`. cppcheck sees the guarded-away `#define` as "unused" — a false positive caused by the CI passing explicit flags for cppcheck path coverage.
+
+### Rule 8.7: Could Be Defined with Internal Linkage
+
+**Location:** `src/wolfcose.c:wolfCose_SigSize()`
+
+**Justification:** `wolfCose_SigSize()` is declared `WOLFCOSE_LOCAL` in `wolfcose_internal.h` and called from `tests/test_cose.c` for unit testing. cppcheck only scans `src/` and `include/`, so it does not see the test file usage and incorrectly reports the function could be `static`. Making it `static` would break the test suite.
+
+### Rule 11.8: Cast Removes Const Qualification
+
+**Location:** `src/wolfcose.c` (ECC/ECDH wolfSSL API calls)
+
+**Justification:** wolfSSL's ECC APIs (`wc_ecc_set_rng`, `wc_ecc_shared_secret`, `wc_ecc_sign_hash`, `wc_ecc_verify_hash`) take non-const `ecc_key*` parameters even for operations that do not modify the key data. wolfCOSE stores keys in a `WOLFCOSE_KEY` union and passes them through to wolfSSL. cppcheck flags the implicit const-to-non-const conversion through the union member access chain. This is a wolfSSL API design limitation — wolfCOSE cannot add `const` to parameters that wolfSSL does not support.
+
+### Rule 19.2: Union Type Used
+
+**Location:** `include/wolfcose/wolfcose.h:WOLFCOSE_KEY` struct (lines 443-464)
+
+**Justification:** The `WOLFCOSE_KEY` struct uses a tagged union to hold pointers to wolfCrypt key types (`ecc_key*`, `ed25519_key*`, `ed448_key*`, `RsaKey*`, `dilithium_key*`, symmetric key bytes). The `kty` field discriminates the active union member. This is the standard C pattern for polymorphic types and is fundamental to supporting a multi-algorithm COSE library without dynamic allocation. Replacing the union would require either:
+- `void*` pointers (less type-safe, violates Rule 11.5)
+- Separate functions per algorithm (massive API bloat)
+- Dynamic allocation (violates the zero-allocation design constraint)
+
+### Rule 21.15: Overlapping Memory in Copy
+
+**Location:** `src/wolfcose.c:wolfCose_EccSignRaw()` (XMEMMOVE calls)
+
+**Justification:** `XMEMMOVE` (`memmove`) is used intentionally for overlapping memory regions when right-justifying ECC r/s signature components within a single buffer. The signature buffer contains `r||s` where `r` or `s` may be shorter than the coordinate size and needs to be shifted right with zero-padding. `memmove` is the correct function for this — it handles overlapping source and destination by design. cppcheck flags the overlap as a potential issue, but this is the intended behavior per RFC 8152 Section 8.1.
+
+## Fully Compliant Rules (Notable)
+
+| Rule | Status | Notes |
+|------|--------|-------|
+| Rule 15.1 (no goto) | Compliant | All functions use cascading `if (ret == WOLFCOSE_SUCCESS)` with a single `return ret` |
+| Rule 15.5 (single exit) | Compliant | All functions have exactly one return statement |
+| Rule 17.2 (no recursion) | Compliant | CBOR decoder uses iterative traversal with a bounded stack (`WOLFCOSE_CBOR_MAX_DEPTH`) |
+| Rule 17.7 (check returns) | Compliant | All return values checked or explicitly cast to `(void)` |
+| Rule 12.1 (explicit precedence) | Compliant | All `&&`/`||` operands and mixed arithmetic explicitly parenthesized |
