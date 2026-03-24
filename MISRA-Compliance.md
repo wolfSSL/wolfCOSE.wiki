@@ -100,6 +100,22 @@ wolfCOSE has the following documented MISRA C:2012 deviations. Each is suppresse
 
 **Justification:** `XMEMMOVE` (`memmove`) is used intentionally for overlapping memory regions when right-justifying ECC r/s signature components within a single buffer. The signature buffer contains `r||s` where `r` or `s` may be shorter than the coordinate size and needs to be shifted right with zero-padding. `memmove` is the correct function for this — it handles overlapping source and destination by design. cppcheck flags the overlap as a potential issue, but this is the intended behavior per RFC 8152 Section 8.1.
 
+## MISRA C:2023 Deviations (clang-tidy)
+
+The following clang-tidy checks are suppressed in the MISRA 2023 workflow. GCC strict MISRA warnings are fully clean (0 warnings).
+
+### bugprone-branch-clone: Identical Consecutive Switch Branches
+
+**Location:** `src/wolfcose.c` (algorithm dispatch switches)
+
+**Justification:** Different COSE algorithms intentionally map to the same wolfCrypt value. For example, ES512 and EdDSA both use `WC_HASH_TYPE_SHA512`, and A128GCM/A192GCM share the same nonce length. The switch branches are not bugs — they represent distinct algorithm IDs with identical cryptographic parameters.
+
+### bugprone-easily-swappable-parameters: Adjacent Parameters of Similar Types
+
+**Location:** Multiple public API functions
+
+**Justification:** Advisory warning about adjacent function parameters of the same type (e.g., `size_t payloadLen, size_t detachedLen`). Fixing requires reordering or wrapping parameters, which would break the public API. The parameter ordering follows RFC 9052 structure conventions.
+
 ## Fully Compliant Rules (Notable)
 
 | Rule | Status | Notes |
