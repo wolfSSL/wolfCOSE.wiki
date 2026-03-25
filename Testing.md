@@ -127,6 +127,8 @@ wolfCOSE runs the following CI checks on every push and pull request:
 | cppcheck | Static code analysis |
 | Clang Static Analyzer | Data flow analysis |
 | GCC `-fanalyzer` | GCC's built-in analyzer |
+| Advanced Internal Static Analysis | Security Audit |
+| In PR Opus 4.6 Diff review with wolfSSL internal review bot | Security Audit |
 
 ### Coverity Scan
 
