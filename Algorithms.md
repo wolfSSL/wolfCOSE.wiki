@@ -1,6 +1,6 @@
 # Supported Algorithms
 
-wolfCOSE supports 26 algorithms across signing, encryption, MAC, and key distribution. This page provides the complete list with COSE algorithm IDs and required wolfSSL compile-time guards.
+wolfCOSE supports 40 algorithms across signing, encryption, MAC, and key distribution. This page provides the complete list with COSE algorithm IDs and required wolfSSL compile-time guards. All algorithms are usable in both single-actor messages (Sign1/Encrypt0/Mac0) and multi-actor messages (Sign/Encrypt/Mac) — see [[Message Types]] for details.
 
 ## COSE_Sign1 (Digital Signatures)
 
@@ -74,6 +74,8 @@ Used with COSE_Encrypt and COSE_Mac for multi-recipient messages:
 | A256KW | -5 | `HAVE_AES_KEYWRAP` | AES Key Wrap 256-bit |
 | ECDH-ES+HKDF-256 | -25 | `HAVE_ECC && HAVE_HKDF` | Ephemeral-Static ECDH |
 | ECDH-ES+HKDF-512 | -26 | `HAVE_ECC && HAVE_HKDF` | Ephemeral-Static ECDH |
+| ECDH-SS+HKDF-256 | -27 | `HAVE_ECC && HAVE_HKDF` | Static-Static ECDH |
+| ECDH-SS+HKDF-512 | -28 | `HAVE_ECC && HAVE_HKDF` | Static-Static ECDH |
 | ECDH-ES+A128KW | -29 | `HAVE_ECC && HAVE_HKDF && HAVE_AES_KEYWRAP` | ECDH + Key Wrap |
 | ECDH-ES+A192KW | -30 | `HAVE_ECC && HAVE_HKDF && HAVE_AES_KEYWRAP` | ECDH + Key Wrap |
 | ECDH-ES+A256KW | -31 | `HAVE_ECC && HAVE_HKDF && HAVE_AES_KEYWRAP` | ECDH + Key Wrap |

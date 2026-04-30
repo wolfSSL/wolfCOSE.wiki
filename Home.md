@@ -14,10 +14,13 @@ It uses [wolfSSL](https://www.wolfssl.com/) as the cryptographic backend and is 
 
 | Feature | Description |
 |---------|-------------|
-| Post-quantum signing | ML-DSA (Dilithium) at all three security levels |
+| Complete RFC 9052 | All six COSE message types — Sign1, Sign, Encrypt0, Encrypt, Mac0, Mac |
+| Multi-signer / multi-recipient | Full `COSE_Sign`, `COSE_Encrypt`, and `COSE_Mac` support |
+| Post-quantum signing | ML-DSA (Dilithium) at all three security levels — first COSE library to ship native PQC |
 | Zero allocation | All operations use caller-provided buffers, no malloc |
-| Tiny footprint | Core library is ~15KB .text, zero .data/.bss |
-| 26 algorithms | Signing, encryption, and MAC across classical and post-quantum |
+| Tiny footprint | 7.5 KB minimal `.text` (Sign1+ECC), 25.6 KB full (40 algorithms), zero `.data`/`.bss` |
+| 40 algorithms | Signing, encryption, MAC, and key distribution — classical and post-quantum |
+| FIPS 140-3 path | Sole crypto dependency is wolfCrypt FIPS Certificate #4718 |
 | CNSA 2.0 ready | ML-DSA-44/65/87 for quantum-resistant signatures |
 | MISRA-C:2023 | compliance striving, Single-exit pattern, no recursion, deviation-logged |
 
@@ -26,6 +29,7 @@ It uses [wolfSSL](https://www.wolfssl.com/) as the cryptographic backend and is 
 | Page | Description |
 |------|-------------|
 | [[Getting Started]] | Prerequisites, building, and quick start examples |
+| [[Message Types]] | All six RFC 9052 messages (Sign1/Sign, Encrypt0/Encrypt, Mac0/Mac) with code samples |
 | [[Algorithms]] | Complete list of supported algorithms with COSE IDs |
 | [[API Reference]] | Full API documentation for all functions |
 | [[Macros]] | Configuration macros and compile-time options |

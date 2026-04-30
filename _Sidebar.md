@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Getting Started]]
+- [[Message Types]]
 - [[Algorithms]]
 - [[API Reference]]
 - [[Macros]]
