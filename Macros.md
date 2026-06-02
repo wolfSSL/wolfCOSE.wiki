@@ -177,7 +177,7 @@ wolfCOSE requires these wolfSSL features for full functionality:
 | `HAVE_ECC` | ECDSA signing (ES256/ES384/ES512), ECDH key agreement |
 | `HAVE_ED25519` | EdDSA signing (Ed25519) |
 | `HAVE_ED448` | EdDSA signing (Ed448) |
-| `HAVE_DILITHIUM` | ML-DSA post-quantum signing |
+| `WOLFSSL_HAVE_MLDSA` | ML-DSA post-quantum signing |
 | `WC_RSA_PSS` | RSA-PSS signing (PS256/PS384/PS512) |
 | `HAVE_AESGCM` | AES-GCM encryption |
 | `HAVE_AESCCM` | AES-CCM encryption |

@@ -15,7 +15,7 @@ cd wolfssl
             --enable-curve25519 --enable-aesgcm --enable-aesccm \
             --enable-sha384 --enable-sha512 --enable-keygen \
             --enable-rsapss --enable-chacha --enable-poly1305 \
-            --enable-dilithium --enable-hkdf --enable-aeskeywrap
+            --enable-mldsa --enable-hkdf --enable-aeskeywrap
 make && sudo make install
 sudo ldconfig
 ```
@@ -32,7 +32,7 @@ You can enable only the algorithms you need:
 
 **Post-quantum only (ML-DSA):**
 ```bash
-./configure --enable-dilithium --enable-sha512
+./configure --enable-mldsa --enable-sha512
 ```
 
 **ECDH-ES + Key Wrap (multi-recipient encryption):**
@@ -54,7 +54,7 @@ You can enable only the algorithms you need:
 | ECDH-ES key agreement | `--enable-ecc --enable-hkdf` |
 | AES Key Wrap | `--enable-aeskeywrap` |
 | RSA-PSS signing | `--enable-rsapss --enable-keygen` |
-| ML-DSA (post-quantum) | `--enable-dilithium` |
+| ML-DSA (post-quantum) | `--enable-mldsa` |
 | AES-MAC | `--enable-aescbc` |
 
 ## Building wolfCOSE
@@ -209,7 +209,7 @@ int main(void)
 
 int main(void)
 {
-    dilithium_key dlKey;
+    wc_MlDsaKey mlDsaKey;
     WOLFCOSE_KEY coseKey;
     uint8_t scratch[8192];  /* PQC needs larger scratch */
     uint8_t out[8192];
@@ -221,13 +221,13 @@ int main(void)
     wc_InitRng(&rng);
 
     /* Generate ML-DSA-44 key (Level 2) */
-    wc_dilithium_init(&dlKey);
-    wc_dilithium_set_level(&dlKey, 2);
-    wc_dilithium_make_key(&dlKey, &rng);
+    wc_MlDsaKey_Init(&mlDsaKey, NULL, INVALID_DEVID);
+    wc_MlDsaKey_SetParams(&mlDsaKey, WC_ML_DSA_44);
+    wc_MlDsaKey_MakeKey(&mlDsaKey, &rng);
 
     /* Wrap in COSE key */
     wc_CoseKey_Init(&coseKey);
-    wc_CoseKey_SetDilithium(&coseKey, WOLFCOSE_ALG_ML_DSA_44, &dlKey);
+    wc_CoseKey_SetMlDsa(&coseKey, WOLFCOSE_ALG_ML_DSA_44, &mlDsaKey);
 
     /* Sign */
     wc_CoseSign1_Sign(&coseKey, WOLFCOSE_ALG_ML_DSA_44,
@@ -249,7 +249,7 @@ int main(void)
         scratch, sizeof(scratch),
         &hdr, &decoded, &decodedLen);
 
-    wc_dilithium_free(&dlKey);
+    wc_MlDsaKey_Free(&mlDsaKey);
     wc_FreeRng(&rng);
 
     return 0;

@@ -30,8 +30,8 @@ typedef struct WOLFCOSE_KEY {
         ecc_key* ecc;
         ed25519_key* ed25519;
         ed448_key* ed448;
-        dilithium_key* dilithium;
         RsaKey* rsa;
+        wc_MlDsaKey* mldsa;
         struct {
             const uint8_t* key;
             size_t keyLen;
@@ -196,24 +196,24 @@ Associate an Ed448 key with a COSE key structure.
 
 ---
 
-### wc_CoseKey_SetDilithium
+### wc_CoseKey_SetMlDsa
 
 ```c
-int wc_CoseKey_SetDilithium(WOLFCOSE_KEY* key, int32_t alg, dilithium_key* dlKey);
+int wc_CoseKey_SetMlDsa(WOLFCOSE_KEY* key, int32_t alg, wc_MlDsaKey* mlDsaKey);
 ```
 
-Associate a Dilithium (ML-DSA) post-quantum key with a COSE key structure.
+Associate an ML-DSA (FIPS 204) post-quantum key with a COSE key structure.
 
 **Parameters:**
 | Name | Description |
 |------|-------------|
 | `key` | Pointer to initialized COSE key |
 | `alg` | Algorithm: `WOLFCOSE_ALG_ML_DSA_44`, `WOLFCOSE_ALG_ML_DSA_65`, or `WOLFCOSE_ALG_ML_DSA_87` |
-| `dlKey` | Pointer to initialized wolfCrypt Dilithium key (caller-owned) |
+| `mlDsaKey` | Pointer to initialized wolfCrypt ML-DSA key (caller-owned) |
 
 **Returns:** `WOLFCOSE_SUCCESS` or error code
 
-**Requires:** `HAVE_DILITHIUM`
+**Requires:** `WOLFSSL_HAVE_MLDSA`
 
 ---
 

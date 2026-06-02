@@ -14,9 +14,9 @@ wolfCOSE supports 40 algorithms across signing, encryption, MAC, and key distrib
 | PS256 | -37 | `WC_RSA_PSS` | RSA-PSS with SHA-256 |
 | PS384 | -38 | `WC_RSA_PSS` | RSA-PSS with SHA-384 |
 | PS512 | -39 | `WC_RSA_PSS` | RSA-PSS with SHA-512 |
-| ML-DSA-44 | -48 | `HAVE_DILITHIUM` | Post-quantum (Dilithium) |
-| ML-DSA-65 | -49 | `HAVE_DILITHIUM` | Post-quantum (Dilithium) |
-| ML-DSA-87 | -50 | `HAVE_DILITHIUM` | Post-quantum (Dilithium) |
+| ML-DSA-44 | -48 | `WOLFSSL_HAVE_MLDSA` | Post-quantum (FIPS 204) |
+| ML-DSA-65 | -49 | `WOLFSSL_HAVE_MLDSA` | Post-quantum (FIPS 204) |
+| ML-DSA-87 | -50 | `WOLFSSL_HAVE_MLDSA` | Post-quantum (FIPS 204) |
 
 ### ML-DSA Signature Sizes
 
@@ -84,7 +84,7 @@ Used with COSE_Encrypt and COSE_Mac for multi-recipient messages:
 
 | COSE kty | Value | Guard | Algorithms |
 |----------|-------|-------|------------|
-| OKP | 1 | `HAVE_ED25519` / `HAVE_ED448` / `HAVE_DILITHIUM` | EdDSA, ML-DSA |
+| OKP | 1 | `HAVE_ED25519` / `HAVE_ED448` / `WOLFSSL_HAVE_MLDSA` | EdDSA, ML-DSA |
 | EC2 | 2 | `HAVE_ECC` | ES256, ES384, ES512 |
 | RSA | 3 | `WC_RSA_PSS` | PS256, PS384, PS512 |
 | Symmetric | 4 | always | AES-GCM, AES-CCM, ChaCha20, HMAC |

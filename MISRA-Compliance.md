@@ -89,7 +89,7 @@ wolfCOSE has the following documented MISRA C:2012 deviations. Each is suppresse
 
 **Location:** `include/wolfcose/wolfcose.h:WOLFCOSE_KEY` struct (lines 443-464)
 
-**Justification:** The `WOLFCOSE_KEY` struct uses a tagged union to hold pointers to wolfCrypt key types (`ecc_key*`, `ed25519_key*`, `ed448_key*`, `RsaKey*`, `dilithium_key*`, symmetric key bytes). The `kty` field discriminates the active union member. This is the standard C pattern for polymorphic types and is fundamental to supporting a multi-algorithm COSE library without dynamic allocation. Replacing the union would require either:
+**Justification:** The `WOLFCOSE_KEY` struct uses a tagged union to hold pointers to wolfCrypt key types (`ecc_key*`, `ed25519_key*`, `ed448_key*`, `RsaKey*`, `wc_MlDsaKey*`, symmetric key bytes). The `kty` field discriminates the active union member. This is the standard C pattern for polymorphic types and is fundamental to supporting a multi-algorithm COSE library without dynamic allocation. Replacing the union would require either:
 - `void*` pointers (less type-safe, violates Rule 11.5)
 - Separate functions per algorithm (massive API bloat)
 - Dynamic allocation (violates the zero-allocation design constraint)

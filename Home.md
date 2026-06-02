@@ -16,7 +16,7 @@ It uses [wolfSSL](https://www.wolfssl.com/) as the cryptographic backend and is 
 |---------|-------------|
 | Complete RFC 9052 | All six COSE message types — Sign1, Sign, Encrypt0, Encrypt, Mac0, Mac |
 | Multi-signer / multi-recipient | Full `COSE_Sign`, `COSE_Encrypt`, and `COSE_Mac` support |
-| Post-quantum signing | ML-DSA (Dilithium) at all three security levels — first COSE library to ship native PQC |
+| Post-quantum signing | ML-DSA (FIPS 204) at all three security levels — first COSE library to ship native PQC |
 | Zero allocation | All operations use caller-provided buffers, no malloc |
 | Tiny footprint | 7.5 KB minimal `.text` (Sign1+ECC), 25.6 KB full (40 algorithms), zero `.data`/`.bss` |
 | 40 algorithms | Signing, encryption, MAC, and key distribution — classical and post-quantum |
