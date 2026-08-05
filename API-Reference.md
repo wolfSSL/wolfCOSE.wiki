@@ -374,6 +374,62 @@ Create a COSE_Sign1 message (single signer).
 
 ---
 
+### wc_CoseSign1_Sign_ex
+
+```c
+int wc_CoseSign1_Sign_ex(
+    WOLFCOSE_KEY* key,
+    int32_t alg,
+    const uint8_t* kid, size_t kidLen,
+    const uint8_t* payload, size_t payloadLen,
+    const uint8_t* detachedPayload, size_t detachedPayloadLen,
+    const uint8_t* extAad, size_t extAadLen,
+    uint8_t* scratch, size_t scratchSz,
+    uint8_t* out, size_t outSz, size_t* outLen,
+    WC_RNG* rng, uint32_t flags
+);
+```
+
+As `wc_CoseSign1_Sign()`, plus output options. Passing `flags = 0` is
+equivalent to calling `wc_CoseSign1_Sign()`.
+
+| Flag | Effect |
+|------|--------|
+| `WOLFCOSE_SIGN1_UNTAGGED` | Omit the CBOR tag 18 prefix, so output starts with the four-element array (`0x84`). |
+
+The tag is not covered by the signature. A caller emitting untagged output
+must establish the message type out of band.
+
+**Returns:** `WOLFCOSE_SUCCESS` or error code
+
+---
+
+### wc_CoseSign1_SignSize_ex
+
+```c
+int wc_CoseSign1_SignSize_ex(
+    const WOLFCOSE_KEY* key,
+    int32_t alg,
+    size_t kidLen,
+    size_t payloadLen,
+    size_t detachedLen,
+    uint32_t flags,
+    size_t* outLen
+);
+```
+
+Computes the exact encoded size that `wc_CoseSign1_Sign_ex()` would produce
+without signing. It does not use an RNG, private key operation, or external
+signer callback. The data itself is not required because only `kidLen`,
+`payloadLen`, and `detachedLen` affect the framing.
+
+`key` may be `NULL` when the algorithm fixes the signature length. It is
+required for RSA-PSS and for EdDSA when both Ed25519 and Ed448 are enabled.
+
+**Returns:** `WOLFCOSE_SUCCESS` or error code
+
+---
+
 ### wc_CoseSign1_Verify
 
 ```c
